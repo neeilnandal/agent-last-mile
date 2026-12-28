@@ -120,6 +120,8 @@ class Gate:
             raise ValueError("already decided")
         if proposal["by"] == name:
             raise Denied("nobody approves their own proposal")
+        if approve and proposal["action"] == "merge" and proposal["target"] in self.archived:
+            raise ValueError(f"cannot merge {item_id} into {proposal['target']}: that item is already archived")
         proposal["status"], proposal["decided_by"] = ("approved" if approve else "rejected"), name
         if approve and proposal["action"] in ("retire", "merge"):
             self.archived[item_id] = proposal["action"]

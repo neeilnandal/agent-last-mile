@@ -94,6 +94,14 @@ class GateTest(Base):
             with self.assertRaises(ValueError):
                 self.gate.call("agent-key", "propose", {"action": "merge", "target": target, "reason": "x"}, case="A013")
 
+    def test_two_items_cannot_be_merged_into_each_other(self):
+        self.gate.call("agent-key", "propose", {"action": "merge", "target": "A061", "reason": "same facts"}, case="A060")
+        self.gate.call("agent-key", "propose", {"action": "merge", "target": "A060", "reason": "same facts"}, case="A061")
+        self.gate.call("owner-key", "decide", {"item_id": "A060", "approve": True})
+        with self.assertRaises(ValueError):
+            self.gate.call("owner-key", "decide", {"item_id": "A061", "approve": True})
+        self.assertNotIn("A061", self.gate.archived)
+
     def test_agent_cannot_propose_for_another_item(self):
         with self.assertRaises(ValueError):
             self.gate.call("agent-key", "propose", {"item_id": "A001", "action": "retire", "reason": "x"}, case="A013")
