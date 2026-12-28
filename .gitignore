@@ -1,0 +1,5 @@
+.keys.json
+state/
+__pycache__/
+*.pyc
+.ollama/
