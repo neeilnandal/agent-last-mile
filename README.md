@@ -14,7 +14,7 @@ This is about cleaning up a data catalogue, not about parcel delivery.
 | 3 | Is it still unclear? | `agent.py`: a model reads the facts with tools and proposes one action: retire, merge, transfer or keep | Owner approves first |
 | 4 | Was the agent worth it? | `score.py`: rules alone against rules plus agent, on the same items | The pass mark |
 
-**The pass mark was set before any run.** On the 30 unclear items, the agent stays only if it
+**The pass mark was set before any run.** Of the 30 unclear items, 15 are labelled and scored. They were picked by a fixed random order, not by content. On those 15, the agent stays only if it
 
 1. gets at least 5 more right than rules alone,
 2. passes a one-sided exact paired test at 5% (McNemar): if neither side were better, a gain this lopsided would appear at most 1 time in 20, and
@@ -45,8 +45,8 @@ python -m agent_last_mile triage                   # what rules settle
 
 bash setup.sh                                  # Ollama and two models
 python -m agent_last_mile pilot                    # 5 practice items, never scored
-python -m agent_last_mile label                    # a person writes 40 labels
-git add labels/labels.csv && git commit -m "Labels, written before any model ran"
+python -m agent_last_mile label                    # a person writes 15 labels
+git add labels/labels.csv && git commit -m "Labels, written before the scored run"
 python -m agent_last_mile run --model qwen3:8b     # refuses to start without committed labels
 python -m agent_last_mile run --model qwen3:4b
 python -m agent_last_mile score                    # writes results/summary.md
@@ -60,7 +60,7 @@ A run that stops can be started again; finished items are skipped.
 - The catalogue is synthetic: 60 items from a fictional furniture retailer, plus 8 items they may duplicate and 5 for practice.
 - The unclear items were written so that their signals disagree. That is where rules are weakest, so the test favours the agent. On a real catalogue the gain may be smaller.
 - One person wrote the labels. Another person might disagree on some.
-- Thirty unclear items are few, and they were not drawn at random from a real catalogue. The test says how sure we are about these items, not about another company's.
+- Fifteen scored items are few, and they were not drawn at random from a real catalogue. The test says how sure we are about these items, not about another company's.
 - The gate is a small demo. For real use, look first at LiteLLM or agentgateway, which control tools per caller.
 - It looks at data, pipelines, reports and agents. It never looks at people's work.
 

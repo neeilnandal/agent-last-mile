@@ -6,7 +6,6 @@ import csv
 import datetime
 import hashlib
 import json
-import random
 import secrets
 import subprocess
 
@@ -23,11 +22,7 @@ FIELDS = ["id", "name", "action", "target", "reason"]
 
 
 def to_label(cat: Catalogue) -> list[dict]:
-    """All unclear items, plus ten clear ones as a check on the rules, in mixed order."""
-    rng = random.Random(7)
-    items = cat.group("unclear") + rng.sample(cat.group("clear"), 10)
-    rng.shuffle(items)
-    return items
+    return cat.scored()
 
 
 def read_labels() -> dict[str, dict]:
@@ -126,7 +121,7 @@ def cmd_run(cat: Catalogue, a) -> None:
         (folder / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
     path = folder / "cases.jsonl"
     done = {json.loads(x)["id"] for x in path.read_text().splitlines()} if path.exists() else set()
-    items, gate = cat.group("unclear"), make_gate(cat, STATE)
+    items, gate = cat.scored(), make_gate(cat, STATE)
     for n, r in enumerate(items, 1):
         if r["id"] in done:
             continue

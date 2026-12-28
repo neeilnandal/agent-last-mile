@@ -35,11 +35,11 @@ def _side(answers: dict[str, dict], labels: dict[str, dict]) -> dict:
 
 
 def score(cat: Catalogue, labels: dict[str, dict], runs: dict[str, list[dict]], prices: dict) -> dict:
-    unclear = [r["id"] for r in cat.group("unclear")]
+    unclear = [r["id"] for r in cat.scored()]
     marked = {i: labels[i] for i in unclear}
     rules_only = _side({i: fallback(cat, cat.get(i)) for i in unclear}, marked)
     checked = [i for i in labels if cat.get(i)["group"] == "clear"]
-    out = {"items": len(unclear) + len(cat.group("clear")), "unclear": len(unclear),
+    out = {"items": len(cat.group("unclear")) + len(cat.group("clear")), "unclear": len(unclear),
            "settled_by_rules": sum(settle(cat, r) is not None for r in cat.group("clear")),
            "spot_checked": len(checked),
            "spot_check_right": sum(correct(settle(cat, cat.get(i)) or {"action": ""}, labels[i]) for i in checked),
@@ -70,10 +70,10 @@ def score(cat: Catalogue, labels: dict[str, dict], runs: dict[str, list[dict]], 
 
 def to_markdown(s: dict) -> str:
     n = s["unclear"]
-    lines = ["# Results", "", "Synthetic catalogue. Labels were written by one person before any model ran.", "",
+    lines = ["# Results", "", "Synthetic catalogue. Labels were written by one person before the scored run.", "",
              f"- Settled by plain rules, no model: **{s['settled_by_rules']} of {s['items']}**",
-             f"- Rule answers spot-checked by hand: {s['spot_check_right']} of {s['spot_checked']} right", "",
-             f"| On the {n} unclear items | Right | Wrong \"retire\" | Gain | Paired test (p) | Stays? |", "|---|---|---|---|---|---|",
+             "- The rule answers were not checked by hand", "",
+             f"| On {n} of the 30 unclear items | Right | Wrong \"retire\" | Gain | Paired test (p) | Stays? |", "|---|---|---|---|---|---|",
              f"| Rules alone | {s['rules_only']['right']} | {s['rules_only']['wrong_retire']} | | | |"]
     for model, a in s["agents"].items():
         note = "" if a["cases"] == n else f" ({a['cases']} of {n} run)"

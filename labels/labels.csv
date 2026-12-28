@@ -1,0 +1,16 @@
+id,name,action,target,reason
+A063,store_visit_counter_b,merge,A062,Because we want to count people inside the store
+A060,weekly_pricing_mail,merge,A005,"Because this is the current recommended price, dashboard nobody is reading"
+A044,product_list_marketing,retire,,Because none of the three have camapign texts.
+A054,energy_meter_sites_nl,retire,,it has nothing to do with energy use per dutch site per month
+A068,material_prices_steel_wood,keep,,A005 has the current price details
+A046,vendor_on_time_kpi,retire,,Not relevant to KPI
+A067,co_worker_ideas_box,retire,,Irrelevant to ideas box
+A048,forecast_christmas_override,merge,A035,Because the weekly demand forecast is at micro level
+A039,sales_per_store_day,retire,,no ones using it
+A052,reviews_with_names,transfer,,Because it must get an owner
+A047,supplier_delivery_raw_scans,retire,,none of them have gate data
+A066,shelf_gap_photos,retire,,None of them related to shelf gap
+A061,price_changes_dashboard,transfer,,Because the current team is not using it. Data is important and needs to be owned.
+A065,sofa_durability_model,transfer,,because A025 & A028 are required for the sofa durability pipeline. This data needs an owner.
+A053,review_topics_monthly,retire,,Not related to review topic

@@ -27,6 +27,10 @@ class Catalogue:
     def load(cls, path: pathlib.Path | None = None) -> "Catalogue":
         return cls(json.loads((path or ROOT / "data" / "catalogue.json").read_text(encoding="utf-8")))
 
+    def scored(self) -> list[dict]:
+        """The 15 unclear items that are labelled and scored, fixed before the scored run."""
+        return [self.get(i) for i in (ROOT / "labels" / "scored_items.txt").read_text().split()]
+
     def group(self, name: str) -> list[dict]:
         return [r for r in self.rows.values() if r["group"] == name]
 

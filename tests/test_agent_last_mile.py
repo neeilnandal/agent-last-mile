@@ -149,7 +149,7 @@ class ScoreTest(Base):
 
     def _score(self, extra):
         """Labels that agree with rules except on `extra` cases, and an agent that is always right."""
-        labels = {r["id"]: fallback(self.cat, r) for r in self.cat.group("unclear")}
+        labels = {r["id"]: fallback(self.cat, r) for r in self.cat.scored()}
         for i in list(labels)[:extra]:
             labels[i] = {"action": "keep" if labels[i]["action"] != "keep" else "retire", "target": ""}
         cases = [{"id": i, **labels[i], "steps": [], "tokens_in": 1000, "tokens_out": 100, "seconds": 1} for i in labels]
@@ -167,8 +167,8 @@ class ScoreTest(Base):
 
     def test_cost_and_report(self):
         s = self._score(3)
-        self.assertEqual(s["agents"]["m"]["estimated_cost"], 0.033)
-        self.assertIn("| Rules alone | 27 |", to_markdown(s))
+        self.assertEqual(s["agents"]["m"]["estimated_cost"], 0.0165)
+        self.assertIn("| Rules alone | 12 |", to_markdown(s))
 
 
 class LabelsFirstTest(Base):
@@ -176,8 +176,8 @@ class LabelsFirstTest(Base):
         with mock.patch.object(cli, "LABELS", Path("/nonexistent/labels.csv")), self.assertRaises(SystemExit):
             cli.require_committed_labels(self.cat)
 
-    def test_forty_items_to_label(self):
-        self.assertEqual(len({i["id"] for i in cli.to_label(self.cat)}), 40)
+    def test_fifteen_items_to_label(self):
+        self.assertEqual(len({i["id"] for i in cli.to_label(self.cat)}), 15)
 
     def test_catalogue_file_matches_its_script(self):
         import runpy
