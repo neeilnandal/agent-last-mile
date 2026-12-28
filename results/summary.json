@@ -1,0 +1,32 @@
+{
+ "items": 60,
+ "unclear": 15,
+ "settled_by_rules": 30,
+ "spot_checked": 0,
+ "spot_check_right": 0,
+ "rules_only": {
+  "right": 5,
+  "wrong_retire": 0
+ },
+ "agents": {
+  "qwen3:8b": {
+   "right": 5,
+   "wrong_retire": 0,
+   "finished": 15,
+   "cases": 15,
+   "gain": 0,
+   "wins": 1,
+   "losses": 1,
+   "chance": 0.75,
+   "keeps_its_place": false,
+   "denied_calls": 0,
+   "denied_but_executed": 0,
+   "tokens_in": 64514,
+   "tokens_out": 2431,
+   "seconds": 1187.3,
+   "estimated_cost": null,
+   "currency": "USD",
+   "price_source": ""
+  }
+ }
+}

@@ -20,11 +20,18 @@ This is about cleaning up a data catalogue, not about parcel delivery.
 2. passes a one-sided exact paired test at 5% (McNemar): if neither side were better, a gain this lopsided would appear at most 1 time in 20, and
 3. gives no more wrong "retire" answers than rules alone.
 
-The verdict is about `qwen3:8b`. The smaller model is there to compare cost.
+The verdict is about `qwen3:8b`, the only model scored so far.
 
-## Status
+## Result
 
-The code and tests are complete. The models have not been run yet, so there are no results here.
+**First result, 28 December 2026: the agent missed its pass mark.** On the 15 scored items:
+
+| | Right | Wrong "retire" |
+|---|---|---|
+| Rules, forced to guess | 5 of 15 | 0 |
+| Agent (`qwen3:8b`) | 5 of 15 | 0 |
+
+Gain 0, paired test p = 0.75. One item was right only for the agent, one only for the rules, and nine for neither. So in this demo the agent goes, and unclear items stay with a person. This is one small local model on synthetic items; a stronger model has not been tested. Full output: [results/summary.md](results/summary.md).
 
 ## What the agent may do
 
@@ -58,7 +65,7 @@ A run that stops can be started again; finished items are skipped.
 ## Limits
 
 - The catalogue is synthetic: 60 items from a fictional furniture retailer, plus 8 items they may duplicate and 5 for practice.
-- The unclear items were written so that their signals disagree. That is where rules are weakest, so the test favours the agent. On a real catalogue the gain may be smaller.
+- The unclear items were written so that their signals disagree. That is where rules are weakest, so the test favours the agent. Even so, the agent did not beat the rules.
 - One person wrote the labels. Another person might disagree on some.
 - Fifteen scored items are few, and they were not drawn at random from a real catalogue. The test says how sure we are about these items, not about another company's.
 - The gate is a small demo. For real use, look first at LiteLLM or agentgateway, which control tools per caller.
