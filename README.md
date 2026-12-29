@@ -46,7 +46,7 @@ This is one small local model on synthetic items. A stronger model has not been 
 Python 3.10 or later, standard library only. The models run locally through [Ollama](https://ollama.com).
 
 ```bash
-python -m unittest discover -s tests -t .      # 28 tests, no model needed
+python -m unittest discover -s tests -t .      # 46 tests, no model needed
 python -m agent_last_mile triage                   # what rules settle
 
 bash setup.sh                                  # Ollama and two models
@@ -67,7 +67,7 @@ A run that stops can be started again; finished items are skipped.
 - The unclear items were written so that their signals disagree. That is where rules are weakest, so the test favours the agent. Even so, the agent did not beat the rules.
 - One person wrote the labels. Another person might disagree on some.
 - Fifteen scored items are few, and they were not drawn at random from a real catalogue. The test says how sure we are about these items, not about another company's.
-- The gate refuses a merge into an item that is already archived. It does not yet stop someone from retiring an item that others were merged into.
+- The gate refuses a merge into an item that is already archived. At approval it checks the business rules again: nothing that is still needed is retired, nothing with an active owner is transferred, and no item that others were merged into is archived.
 - The gate is a small demo. For real use, look first at LiteLLM or agentgateway, which control tools per caller.
 - It looks at data, pipelines, reports and agents. It never looks at people's work.
 

@@ -12,6 +12,7 @@ import pathlib
 from typing import Callable
 
 from .catalogue import Catalogue
+from .policy import archive_problem, broken_rule, fingerprint
 from .rules import ACTIONS
 
 ALLOWED = {
@@ -30,6 +31,8 @@ def digest(key: str) -> str:
 
 
 class Gate:
+    allowed = ALLOWED
+
     def __init__(self, cat: Catalogue, keys: dict[str, tuple[str, str]], state: pathlib.Path | None = None) -> None:
         """keys maps a SHA-256 digest to (name, role). Plain keys are never stored."""
         self.cat, self.keys, self.state = cat, keys, state
@@ -62,7 +65,7 @@ class Gate:
         try:
             name, role = self._who(key)
             entry["caller"] = name
-            if tool not in ALLOWED[role] or tool not in self._tools:
+            if tool not in self.allowed[role] or tool not in self._tools:
                 raise Denied(f"{role} may not use {tool}")
             used = self._calls.get((name, case), 0)
             if role == "agent" and used >= MAX_CALLS_PER_CASE:
@@ -109,19 +112,25 @@ class Gate:
         else:
             target = ""
         self.proposals[item_id] = {"action": action, "target": target, "reason": str(reason)[:400],
-                                   "by": name, "status": "waiting"}
+                                   "by": name, "status": "waiting", "facts": fingerprint(self.cat, item_id, target)}
         self._save()
         return {"accepted": True, "status": "waiting for the owner"}
 
     # --- tools for a person ------------------------------------------------
     def _decide(self, name, _c, item_id: str, approve: bool) -> dict:
         proposal = self.proposals[item_id]
-        if proposal["status"] != "waiting":
+        if proposal["status"] not in ("waiting", "blocked"):
             raise ValueError("already decided")
         if proposal["by"] == name:
             raise Denied("nobody approves their own proposal")
-        if approve and proposal["action"] == "merge" and proposal["target"] in self.archived:
-            raise ValueError(f"cannot merge {item_id} into {proposal['target']}: that item is already archived")
+        if approve:  # check again now, not only when it was proposed
+            action, target = proposal["action"], proposal["target"]
+            problem = (broken_rule(self.cat.get(item_id), action) or archive_problem(item_id, action, target, self.archived, self.proposals)
+                       or "; ".join(proposal.get("blocked_by", [])))
+            if not problem and proposal.get("facts") not in (None, fingerprint(self.cat, item_id, target)):
+                problem = "the catalogue facts changed after the proposal; ask for a new one"
+            if problem:
+                raise ValueError(f"not approved: {problem}")
         proposal["status"], proposal["decided_by"] = ("approved" if approve else "rejected"), name
         if approve and proposal["action"] in ("retire", "merge"):
             self.archived[item_id] = proposal["action"]

@@ -39,6 +39,7 @@ def system_prompt() -> str:
 
 class Ollama:
     """A local model behind Ollama's chat API, standard library only."""
+    tools = TOOLS
 
     def __init__(self, model: str, url: str = "http://localhost:11434", think: bool = False, timeout: int = 900) -> None:
         self.name, self.url, self.think, self.timeout = model, url.rstrip("/"), think, timeout
@@ -56,16 +57,16 @@ class Ollama:
         raise SystemExit(f"{self.name} is not installed. Run: ollama pull {self.name}")
 
     def chat(self, messages: list[dict]) -> dict:
-        payload = {"model": self.name, "messages": messages, "tools": TOOLS, "stream": False,
+        payload = {"model": self.name, "messages": messages, "tools": self.tools, "stream": False,
                    "options": {"temperature": 0, "seed": 7, "num_ctx": 8192}}
         if self.name.startswith("qwen3"):
             payload["think"] = self.think
         return self._request("/api/chat", payload)
 
 
-def run_case(model, gate: Gate, key: str, item_id: str) -> dict:
+def run_case(model, gate: Gate, key: str, item_id: str, prompt: str = "") -> dict:
     """Work on one item until a proposal is accepted or the turn limit is reached."""
-    messages = [{"role": "system", "content": system_prompt()},
+    messages = [{"role": "system", "content": prompt or system_prompt()},
                 {"role": "user", "content": f"Review item {item_id}. Read the facts first, then propose one action."}]
     tokens_in = tokens_out = turns = 0
     first_log, started = len(gate.log), time.perf_counter()

@@ -155,10 +155,16 @@ def cmd_review(cat: Catalogue, _a) -> None:
     print(f"{len(waiting)} proposals are waiting.")
     for i in waiting:
         p = gate.proposals[i]
-        answer = input(f"\n{i} {cat.get(i)['name']}: {p['action']} {p['target']}\n  {p['reason']}\nApprove? (y, n, q) ").strip().lower()
+        r = cat.get(i)
+        print(f"\n{i} {r['name']}: {p['action']} {p['target']}\n  Agent says: {p['reason']}\n  Catalogue says: {r['description']}\n"
+              f"  Needed by {', '.join(r['used_by']) or 'nothing'}. Used {r['uses_90d']} times in 90 days. Owner {r['owner_status']}.")
+        answer = input("Approve? (y, n, q) ").strip().lower()
         if answer == "q":
             return
-        print(gate.call(keys()["owner"], "decide", {"item_id": i, "approve": answer == "y"}))
+        try:
+            print(gate.call(keys()["owner"], "decide", {"item_id": i, "approve": answer == "y"}))
+        except ValueError as exc:
+            print(f"  {exc}")
 
 
 def cmd_restore(cat: Catalogue, a) -> None:
@@ -178,4 +184,6 @@ def main() -> None:
         if name == "restore":
             p.add_argument("item")
     args = parser.parse_args()
+    if args.command in ("label", "run", "score") and (ROOT / "experiments" / "exp1.sha256").exists():
+        raise SystemExit("Experiment 1 is closed. For Experiment 2 use: python -m agent_last_mile.exp2 " + args.command)
     args.fn(Catalogue.load(), args)
