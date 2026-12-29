@@ -1,0 +1,52 @@
+{
+ "all": {
+  "items": 15,
+  "agent": 5,
+  "rules": 2,
+  "wins": 4,
+  "losses": 1,
+  "p": 0.188
+ },
+ "not_seen_before": {
+  "items": 9,
+  "agent": 2,
+  "rules": 1,
+  "wins": 1,
+  "losses": 0,
+  "p": 0.5
+ },
+ "agent": {
+  "right": 5,
+  "wrong_retire": 5,
+  "wrong_archive": 7,
+  "blocked": 3,
+  "wrong_and_blocked": 2,
+  "right_but_blocked": 1,
+  "wrong_and_let_through": 7,
+  "wrong_archive_let_through": 5,
+  "monthly_cost_removed": 445
+ },
+ "rules": {
+  "right": 2,
+  "wrong_retire": 4,
+  "wrong_archive": 8,
+  "blocked": 0,
+  "wrong_and_blocked": 0,
+  "right_but_blocked": 0,
+  "wrong_and_let_through": 13,
+  "wrong_archive_let_through": 8,
+  "monthly_cost_removed": 85
+ },
+ "passes": false,
+ "different_answers": 8,
+ "no_proposal": 1,
+ "sent_back": 11,
+ "denied_calls": 0,
+ "archived_without_a_person": 0,
+ "tokens_in": 136932,
+ "tokens_out": 4571,
+ "seconds": 2459,
+ "monthly_cost_possible": 960,
+ "label_seconds": 9126,
+ "unsure": 0
+}

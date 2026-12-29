@@ -1,0 +1,12 @@
+{
+ "model": "qwen3:8b",
+ "digest": "500a1f067a9f",
+ "temperature": 0,
+ "seed": 7,
+ "think": false,
+ "code": "b66caab2bdf526f43ab091df2079ab2b0425348a",
+ "labels_sha256": "32a9e55a4cdedf786f82e8e508cf66e5ca4bd1a3d49cada36ef2157536b84e9a",
+ "prompt_sha256": "fe163f4df0005a45df498cf0526a8db810b7594dd87eb9dc596bb237db4fc0c7",
+ "commit": "ba28d6a024aaadb8fc6d9e8ef5241461dc2a91e3",
+ "started": "2026-12-29T16:12:04+00:00"
+}
