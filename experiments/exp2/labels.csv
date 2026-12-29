@@ -1,0 +1,16 @@
+id,name,action,target,reason,sure,seconds
+A041,forced_labour_statement_data,keep,,The report is unique for the legal team - It has data on the audit date and audit findings.,y,964
+A055,energy_meter_minute_data,merge,A038,"A038 has macro data site_id and month. Whereas A055 has granular data meter_id and minutes. So merging will make a granular report and A038 has a clear owner, so that leads.",y,1059
+A056,toy_safety_certificates,transfer,,e last sale and the data is needed. It has no owner.,y,628
+A040,store_sales_gross_hourly,keep,,A039 and A062 are not relevant to our case A040. A031 has commonalities so there could be a case for merging. But I overruled that because both A040 and A031 have clear owners and need groups. So the decision was to keep.,y,1526
+A045,articles_v2_final,retire,,"The owner has left. Needed by field shows nothing. There's no unique data in it, A033 Carries the same information, so its retire.",y,741
+A050,invoice_checker_agent_se,retire,,A050 has data points only for the Swedish office. The same data points are available in A036 for all offices. So A050 can be retired as it is duplicating data.,y,580
+A062,store_visit_counter_a,keep,,"It has a clear owner, is active, is needed by till-planning. There was a case for merging with A063, but I overruled it as both reports are used and owned by different teams.",y,535
+A058,kitchen_planner_sessions,transfer,,"The new team takesover in a month and the report is needed by kitchen salesdepartment, so keep.",y,636
+A051,invoice_dispute_letters_agent,keep,,"A051 has unique data, has a clear owner and is needed by the dispute desk.",y,237
+A042,stock_snapshot_friday,retire,,"A032 is giving the hourly snapshot which the supply team is now referring to. So, A042 no longer needed.",y,479
+A049,demand_forecast_monthly_old,retire,,"A049 has been replaced by A035 in january. Both have been owned by same team. A035 is more granular, so A049 can be retired.",y,298
+A043,stock_year_end_archive,keep,,"A043 has unique datapoints, clearowner, the auditors need it. So keep",y,221
+A059,kitchen_planner_sessions_eu,merge,A058,"A058 has full data whereas A059 has only EU data. So, A058 Leads. A058 also gets a new team next motnth. So, merge with A058",y,462
+A064,range_name_lookup,transfer,,"A064 is needed by A033, it has no owner, whereas A033 has a clear owner team-range. So, transfer",y,512
+A057,new_market_country_facts,keep,,"A057 has unique data, has a clear owner. Although, the use frequency is low, but since itsa new study, we should keep it.",y,248
