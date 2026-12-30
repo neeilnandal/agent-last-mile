@@ -268,7 +268,7 @@ def cmd_pilot(cat: Catalogue) -> None:
         ok += bool(case["action"])
         print(f"{r['id']} {case['action'] or 'NO PROPOSAL'} {case['target']} | {case['status']} | sent back {case['sent_back']} | "
               f"{len(case['steps'])} calls, {case['seconds']} s | {case['reason'][:100]}", flush=True)
-    print(f"\n{ok} of {len(practice)} ended in a proposal. " + ("Go on." if ok >= 4 else "Stop and send this screen to Claude."))
+    print(f"\n{ok} of {len(practice)} ended in a proposal. " + ("Go on." if ok >= 4 else "Stop and check the setup before the scored run."))
 
 
 def rules_right(cat: Catalogue, labels: dict) -> int:

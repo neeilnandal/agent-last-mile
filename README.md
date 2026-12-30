@@ -14,7 +14,7 @@ This is about cleaning up a data catalogue, not about parcel delivery.
 | 3 | Is it still unclear? | `agent.py`: a model reads the facts with tools and proposes one action: retire, merge, transfer or keep | Owner approves first |
 | 4 | Was the agent worth it? | `score.py`: rules alone against rules plus agent, on the same items | The pass mark |
 
-**The pass mark was set before any run.** Of the 30 unclear items, 15 are labelled and scored. They were picked by a fixed random order, not by content. On those 15, the agent stays only if it
+**The pass mark was set before any run.** The 30 unclear items were split into two tests of 15, without looking at their content. In each test, the agent stays only if it
 
 1. gets at least 5 more right than rules alone,
 2. passes a one-sided exact paired test at 5% (McNemar): if neither side were better, a gain this lopsided would appear at most 1 time in 20, and
@@ -75,8 +75,6 @@ python -m agent_last_mile.exp2 score               # recalculates test 2 from th
 
 Both tests are closed. Their labels, runs and results are in `labels/`, `runs/` and `results/` (test 1) and in `experiments/exp2/` (test 2).
 
-A run that stops can be started again; finished items are skipped.
-
 ## Limits
 
 - The catalogue is synthetic: 60 items from a fictional furniture retailer, plus 8 items they may duplicate and 5 for practice.
@@ -86,6 +84,10 @@ A run that stops can be started again; finished items are skipped.
 - The gate refuses a merge into an item that is already archived. At approval it checks the business rules again: nothing that is still needed is retired, nothing with an active owner is transferred, and no item that others were merged into is archived.
 - The gate is a small demo. For real use, look first at LiteLLM or agentgateway, which control tools per caller.
 - It looks at data, pipelines, reports and agents. It never looks at people's work.
+
+## How it was built
+
+I set the pass mark before the first run, wrote all 30 labels, ran both tests and went through the agent's tool calls to find out why it failed. That led to the changes in test 2: compare full records before a merge, enforce the business rules in the gate, and keep the two tests apart. I built the code with an AI coding assistant.
 
 ## Builds on
 
